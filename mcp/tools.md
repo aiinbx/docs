@@ -28,7 +28,7 @@ Each tool tells the client what it does before it runs. Clients use this to deci
 
 Writes Reaches outside
 
-Sends an email — or, with `draft: true`, writes it for a person to review and send. Requires a `from` address on a verified domain or a connected mailbox, and at least one of `html` or `text`. `thread_id` continues a conversation; to answer a message AI Inbx has not seen — mail from before a migration, or from another provider — name it in `in_reply_to` and `references` instead. Recipients on a matching suppression list are dropped and reported in `suppressed`; a pacing rule that holds the message is reported in `pacing`. Pass `Idempotency-Key` so a retry after a timeout replays the original send instead of sending twice. A live workspace with no plan fails with 402 `plan_required`, and one that has used its plan's emails for the month with 402 `allowance_reached`; a sandbox needs no plan, and counts the send as one of its emails for the day, past them 429 `sandbox_limit_reached`.
+Sends an email — or, with `draft: true`, writes it for a person to review and send. Requires a `from` address on a verified domain or a connected mailbox, and at least one of `html` or `text`. `thread_id` continues a conversation; to answer a message AI Inbx has not seen — mail from before a migration, or from another provider — name it in `in_reply_to` and `references` instead. Recipients on a matching suppression list are dropped and reported in `suppressed`; a pacing rule that holds the message is reported in `pacing`. Pass `Idempotency-Key` so a retry after a timeout replays the original send instead of sending twice. A live workspace with no plan fails with 402 `plan_required`, and one that has used its plan's emails for the month with 402 `allowance_reached`; a sandbox needs no plan, and counts the send as one of its emails for the day, past them 429 `sandbox_limit_reached`. From a domain, a paused sender fails with 403 `sending_paused`, a new workspace past its recipients for the day with 429 `daily_limit_reached`, and mail that reads as phishing with 422 `content_refused`.
 
 | Prop | Type | Default | Description |
 | - | - | - | - |
@@ -93,7 +93,7 @@ Returns one email in full: both bodies, every header, attachments, the delivery 
 
 Writes Reaches outside
 
-Changes an email that has not gone out — a `draft` or a `scheduled` one: its recipients, subject, bodies, attachments or send time. Fields left out stay as they are. The email is composed again when it goes, so what is sent is what it says by then. One that has begun sending, or was canceled or discarded, returns 409 `not_scheduled`.
+Changes an email that has not gone out — a `draft` or a `scheduled` one: its recipients, subject, bodies, attachments or send time. Fields left out stay as they are. The email is composed again when it goes, so what is sent is what it says by then. One that has begun sending, or was canceled or discarded, returns 409 `not_scheduled`. From a domain, a paused sender fails with 403 `sending_paused`, a new workspace past its recipients for the day with 429 `daily_limit_reached`, and mail that reads as phishing with 422 `content_refused`.
 
 | Prop | Type | Default | Description |
 | - | - | - | - |
@@ -114,7 +114,7 @@ Changes an email that has not gone out — a `draft` or a `scheduled` one: its r
 
 Writes Reaches outside
 
-Sends a draft: at the `scheduled_at` given, else at the draft's own while it is still ahead, else now. From here it is a `scheduled` email — counted against the plan, and composed again when it goes. Anything but a draft returns 409 `not_draft`; a live workspace out of emails returns 402.
+Sends a draft: at the `scheduled_at` given, else at the draft's own while it is still ahead, else now. From here it is a `scheduled` email — counted against the plan, and composed again when it goes. Anything but a draft returns 409 `not_draft`; a live workspace out of emails returns 402. From a domain, a paused sender fails with 403 `sending_paused`, a new workspace past its recipients for the day with 429 `daily_limit_reached`, and mail that reads as phishing with 422 `content_refused`.
 
 | Prop | Type | Default | Description |
 | - | - | - | - |
@@ -171,7 +171,7 @@ Returns a thread with its messages inline, oldest first. Messages paginate indep
 
 Writes Reaches outside
 
-Replies within a thread. The sender, recipients, subject, and the `In-Reply-To` and `References` headers are inferred from the conversation, as a mail client infers them from the email answered: `email_id`, or the thread's latest. The reply follows that email's Reply-To; one that names only your own addresses is refused with 400 `no_recipients` rather than guessed around. Only the content is required — set `reply_all` or the individual fields to override what is inferred. Suppression and pacing behave exactly as on a send; an `Idempotency-Key` is bound to the request, so a retry replays the reply even after the thread has moved on. So does the plan: in a live workspace 402 `plan_required` without one, 402 `allowance_reached` once its emails are used up; a sandbox needs none, and counts each as one of its emails for the day, past them 429 `sandbox_limit_reached`.
+Replies within a thread. The sender, recipients, subject, and the `In-Reply-To` and `References` headers are inferred from the conversation, as a mail client infers them from the email answered: `email_id`, or the thread's latest. The reply follows that email's Reply-To; one that names only your own addresses is refused with 400 `no_recipients` rather than guessed around. Only the content is required — set `reply_all` or the individual fields to override what is inferred. Suppression and pacing behave exactly as on a send; an `Idempotency-Key` is bound to the request, so a retry replays the reply even after the thread has moved on. So does the plan: in a live workspace 402 `plan_required` without one, 402 `allowance_reached` once its emails are used up; a sandbox needs none, and counts each as one of its emails for the day, past them 429 `sandbox_limit_reached`. From a domain, a paused sender fails with 403 `sending_paused`, a new workspace past its recipients for the day with 429 `daily_limit_reached`, and mail that reads as phishing with 422 `content_refused`.
 
 | Prop | Type | Default | Description |
 | - | - | - | - |
@@ -202,7 +202,7 @@ Replies within a thread. The sender, recipients, subject, and the `In-Reply-To` 
 
 Writes Reaches outside
 
-Sends the whole thread as one email to recipients who were not on it. Every message is rendered into one transcript, oldest first, each turn as what its author wrote with quoted tails and repeated signatures removed; the thread's attachments ride along unless `include_attachments` is false, and `note` is placed above the transcript. Only `to` is required: the sender defaults to the thread's mailbox and the subject to `Fwd:` and the thread's. The forward opens a thread of its own, linked back through `forward_of`, so a later reply on the original still goes to its participants and replies to the forward land on the forward. Suppression, pacing, scheduling, and idempotency behave exactly as on a send. So does the plan: in a live workspace 402 `plan_required` without one, 402 `allowance_reached` once its emails are used up; a sandbox needs none, and counts each as one of its emails for the day, past them 429 `sandbox_limit_reached`.
+Sends the whole thread as one email to recipients who were not on it. Every message is rendered into one transcript, oldest first, each turn as what its author wrote with quoted tails and repeated signatures removed; the thread's attachments ride along unless `include_attachments` is false, and `note` is placed above the transcript. Only `to` is required: the sender defaults to the thread's mailbox and the subject to `Fwd:` and the thread's. The forward opens a thread of its own, linked back through `forward_of`, so a later reply on the original still goes to its participants and replies to the forward land on the forward. Suppression, pacing, scheduling, and idempotency behave exactly as on a send. So does the plan: in a live workspace 402 `plan_required` without one, 402 `allowance_reached` once its emails are used up; a sandbox needs none, and counts each as one of its emails for the day, past them 429 `sandbox_limit_reached`. From a domain, a paused sender fails with 403 `sending_paused`, a new workspace past its recipients for the day with 429 `daily_limit_reached`, and mail that reads as phishing with 422 `content_refused`.
 
 | Prop | Type | Default | Description |
 | - | - | - | - |
