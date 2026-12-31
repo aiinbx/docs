@@ -184,3 +184,12 @@ Workspaces that run the whole API with simulated mail: no mail is delivered, non
 - [`POST /claim-links`](sandbox/create-claim-link.md) — Create a claim link.
 - [`POST /sandbox/emails`](sandbox/simulate-inbound-email.md) — Simulate an inbound email.
 - [`POST /sandbox/emails/{email_id}/reply`](sandbox/simulate-reply.md) — Simulate a reply.
+
+## Support
+
+Ask AI Inbx support for help and read its answers. For people and for the agents that work for them.
+
+- [`GET /support/cases`](support/list-support-cases.md) — List support cases.
+- [`POST /support/cases`](support/create-support-case.md) — Open a support case.
+- [`GET /support/cases/{case_id}`](support/retrieve-support-case.md) — Retrieve a support case.
+- [`POST /support/cases/{case_id}/reply`](support/reply-to-support-case.md) — Reply in a support case.

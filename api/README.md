@@ -74,6 +74,10 @@ Invite people, change their roles, and remove them.
 
 Create scoped credentials and manage their lifecycle.
 
+**[Support](support.md)**
+
+Open a support case, read the answer, and reply.
+
 **[Webhook events](../webhooks/events/README.md)**
 
 Understand event payloads and delivery outcomes.

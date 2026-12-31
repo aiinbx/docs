@@ -16,6 +16,7 @@ This repository is generated from the live docs. Issues are welcome; edits get p
 - [Claim and go live](guides/going-live.md)
 - [Going to production](guides/production.md)
 - [Plans and billing](guides/billing.md)
+- [Support](guides/support.md)
 - Sending
   - [Sending](guides/sending.md)
   - [Scheduling](guides/scheduling.md)
@@ -199,6 +200,12 @@ This repository is generated from the live docs. Issues are welcome; edits get p
   - [List API keys](api/endpoints/api-keys/list-api-keys.md)
   - [Create an API key](api/endpoints/api-keys/create-api-key.md)
   - [Delete an API key](api/endpoints/api-keys/delete-api-key.md)
+- Support
+  - [Support API](api/support.md)
+  - [List support cases](api/endpoints/support/list-support-cases.md)
+  - [Open a support case](api/endpoints/support/create-support-case.md)
+  - [Retrieve a support case](api/endpoints/support/retrieve-support-case.md)
+  - [Reply in a support case](api/endpoints/support/reply-to-support-case.md)
 - Sandbox
   - [Sandbox API](api/sandbox.md)
   - [Create a sandbox](api/endpoints/sandbox/create-sandbox.md)

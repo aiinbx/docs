@@ -16,6 +16,7 @@ Use AI Inbx to send and receive email, connect mailboxes, and reply in threads. 
 - [Claim and go live](https://docs.aiinbx.com/guides/going-live): Hand a sandbox to a person with a claim link, then go live: the plan it needs, what is cleared, what keep keeps, and what happens to domains.
 - [Going to production](https://docs.aiinbx.com/guides/production): Go to production with AI Inbx: reliable, idempotent sends, durable webhook processing, customer boundaries, and monitoring of delivery outcomes.
 - [Plans and billing](https://docs.aiinbx.com/guides/billing): What each plan includes, exactly what counts against it, how extra usage and spending caps work, and what the API answers at a limit.
+- [Support](https://docs.aiinbx.com/guides/support): Ask AI Inbx support from the console, the API, the CLI or MCP, and read the answer in the same place.
 
 ## API reference
 
@@ -173,6 +174,14 @@ Use AI Inbx to send and receive email, connect mailboxes, and reply in threads. 
 - [List API keys](https://docs.aiinbx.com/api/endpoints/api-keys/list-api-keys)
 - [Create an API key](https://docs.aiinbx.com/api/endpoints/api-keys/create-api-key)
 - [Delete an API key](https://docs.aiinbx.com/api/endpoints/api-keys/delete-api-key)
+
+### Support
+
+- [Support API](https://docs.aiinbx.com/api/support): Use the AI Inbx support API. Browse endpoints, request parameters, response schemas, and code examples for your integration.
+- [List support cases](https://docs.aiinbx.com/api/endpoints/support/list-support-cases)
+- [Open a support case](https://docs.aiinbx.com/api/endpoints/support/create-support-case)
+- [Retrieve a support case](https://docs.aiinbx.com/api/endpoints/support/retrieve-support-case)
+- [Reply in a support case](https://docs.aiinbx.com/api/endpoints/support/reply-to-support-case)
 
 ### Sandbox
 

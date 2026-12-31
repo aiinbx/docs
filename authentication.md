@@ -68,9 +68,11 @@ Concretely:
 | --------------------------------------------------------------------------------------------------------- | :----: | :-------: | :----: |
 | List and retrieve emails, threads, attachments                                                            |   ✓    |     ✓     |   ✓    |
 | Read domains, mailboxes, webhook endpoints and deliveries, suppressions, pacing                           |   ✓    |     ✓     |   ✓    |
+| Read [support cases](guides/support.md)                                                                     |   ✓    |     ✓     |   ✓    |
 | [Send an email](guides/sending.md), [reply on a thread](guides/threads.md#replying)                           |        |     ✓     |   ✓    |
 | [Reschedule](guides/scheduling.md#rescheduling) or [cancel](guides/scheduling.md#canceling) a scheduled email |        |     ✓     |   ✓    |
 | [Edit, send or discard a draft](guides/drafts.md#editing-and-sending-from-code)                             |        |     ✓     |   ✓    |
+| Open a [support case](guides/support.md) and reply in one                                                   |        |     ✓     |   ✓    |
 | Create, update, delete domains, mailboxes, OAuth apps, webhook endpoints                                  |        |           |   ✓    |
 | Manage [suppressions](guides/suppressions.md) and [pacing rules](guides/pacing.md)                            |        |           |   ✓    |
 | Create and delete API keys                                                                                |        |           |   ✓    |

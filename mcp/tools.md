@@ -4,7 +4,7 @@ Every tool the AI Inbx MCP servers offer, with its arguments and what a client i
 
 [View on docs.aiinbx.com](https://docs.aiinbx.com/mcp/tools)
 
-The workspace [MCP server](README.md), `aiinbx`, offers 27 tools for the daily work, and reaches the other 50 operations of the API through four generic tools. Each is an [API operation](../api/README.md) under another name, taking the same fields and answering with its JSON, trimmed for a model: `html` and `stripped_html` are left out where text says the same, an answer longer than 40,000 characters is cut with a note saying so, an empty success reads `Done.`, a failure is a tool error carrying the status, `code` and `detail`, and [outside content](#labels) comes wrapped in `<external_data>`.
+The workspace [MCP server](README.md), `aiinbx`, offers 31 tools for the daily work, and reaches the other 50 operations of the API through four generic tools. Each is an [API operation](../api/README.md) under another name, taking the same fields and answering with its JSON, trimmed for a model: `html` and `stripped_html` are left out where text says the same, an answer longer than 40,000 characters is cut with a note saying so, an empty success reads `Done.`, a failure is a tool error carrying the status, `code` and `detail`, and [outside content](#labels) comes wrapped in `<external_data>`.
 
 Every tool also takes `workspace_id`. When a sign-in reaches more than one workspace, the assistant finds the ids with `aiinbx_workspaces_list` and names one on every call.
 
@@ -449,6 +449,62 @@ Makes a sandbox a live workspace: from then on its mail is delivered and receive
 | `keep?` | `boolean` | - | Keep what is set up: API keys, webhook endpoints, domains, pacing rules and settings. False empties the workspace: every API key is revoked, this one too, webhook endpoints, domains and rules are removed and settings go back to their defaults. The provided domain and its built-in rules stay either way. |
 
 `POST /workspace/go-live` · [API reference](../api/endpoints/workspace/go-live-workspace.md)
+
+## Support
+
+### `aiinbx_support_list`
+
+Read-only
+
+Lists the workspace's support cases, newest first. Owners, admins and API keys see every case, members the ones they opened.
+
+| Prop | Type | Default | Description |
+| - | - | - | - |
+| `limit?` | `integer` | - | Maximum number of resources to return. |
+| `cursor?` | `string` | - | Opaque cursor from the previous page. |
+
+`GET /support/cases` · [API reference](../api/endpoints/support/list-support-cases.md)
+
+### `aiinbx_support_create`
+
+Writes Reaches outside
+
+Asks AI Inbx support for help, when the docs and the error do not settle it: something that does not work, a limit or a pause to lift, a question about the plan. Support can look into the workspace's setup, usage and events, so name what it is about by id. The case is `open` until the answer is there, usually within the hour and sometimes a day later, so go on with other work and retrieve the case then instead of polling. The answer is also emailed to the person signed in, or to the workspace's owners and admins when an API key asked, and replying to that email goes on with the case. One case per matter: write into an existing one with `POST /support/cases/{case_id}/reply`. A person can write at most 10 messages a day, and so can a workspace's API keys together; past them the request fails with 429 `support_limit_reached`.
+
+| Prop | Type | Default | Description |
+| - | - | - | - |
+| `type` | `"question" \| "problem" \| "billing" \| "account"` | - | What it is about, broadly: `question` (how something works, or how to build it), `problem` (something that does not work as it should), `billing` (the plan, an invoice or a payment), `account` (a limit, a pause, access or a deletion). |
+| `subject` | `string` | - | What it is about. |
+| `text` | `string` | - | What you need, in any language: what you tried, what happened and what you expected. Name what it is about by id; support looks it up. Of a failed request give the call, its status, `code`, `detail` and `request_id`. Leave out API keys and passwords. |
+| `attachments?` | `object[]` | - | Files attached, such as screenshots or logs, at most 20 and 3 MB decoded in total: `filename`, `content_type` and `content` in base64. |
+
+`POST /support/cases` · [API reference](../api/endpoints/support/create-support-case.md)
+
+### `aiinbx_support_retrieve`
+
+Read-only Outside content
+
+Returns one support case with everything written in it, by email too. `status` turns `answered` when nothing in it waits for support any more. Messages with `author: support` are AI Inbx's own answer, to go by like the docs.
+
+| Prop | Type | Default | Description |
+| - | - | - | - |
+| `case_id` | `string` | - | The prefixed support case ID. |
+
+`GET /support/cases/{case_id}` · [API reference](../api/endpoints/support/retrieve-support-case.md)
+
+### `aiinbx_support_reply`
+
+Writes Reaches outside Outside content
+
+Writes another message into a support case, answered or not, and opens it again. The answer is emailed as on opening one, going by who wrote last. Counts toward the same 10 messages a day; past them the request fails with 429 `support_limit_reached`.
+
+| Prop | Type | Default | Description |
+| - | - | - | - |
+| `case_id` | `string` | - | The prefixed support case ID. |
+| `text` | `string` | - | The message. |
+| `attachments?` | `object[]` | - | Files attached, such as screenshots or logs, at most 20 and 3 MB decoded in total: `filename`, `content_type` and `content` in base64. |
+
+`POST /support/cases/{case_id}/reply` · [API reference](../api/endpoints/support/reply-to-support-case.md)
 
 ## Attachments
 

@@ -31,6 +31,7 @@ This skill points you at the AI Inbx docs, at https://docs.aiinbx.com/. When a t
 - [Claim and go live](https://docs.aiinbx.com/guides/going-live.md): Hand a sandbox to a person with a claim link, then go live: the plan it needs, what is cleared, what keep keeps, and what happens to domains.
 - [Going to production](https://docs.aiinbx.com/guides/production.md): Go to production with AI Inbx: reliable, idempotent sends, durable webhook processing, customer boundaries, and monitoring of delivery outcomes.
 - [Plans and billing](https://docs.aiinbx.com/guides/billing.md): What each plan includes, exactly what counts against it, how extra usage and spending caps work, and what the API answers at a limit.
+- [Support](https://docs.aiinbx.com/guides/support.md): Ask AI Inbx support from the console, the API, the CLI or MCP, and read the answer in the same place.
 
 ### API reference
 
@@ -95,6 +96,10 @@ This skill points you at the AI Inbx docs, at https://docs.aiinbx.com/. When a t
 #### API Keys
 
 - [API Keys API](https://docs.aiinbx.com/api/api-keys.md): Use the AI Inbx api keys API. Browse endpoints, request parameters, response schemas, and code examples for your integration.
+
+#### Support
+
+- [Support API](https://docs.aiinbx.com/api/support.md): Use the AI Inbx support API. Browse endpoints, request parameters, response schemas, and code examples for your integration.
 
 #### Sandbox
 
