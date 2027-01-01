@@ -4,11 +4,11 @@ Every tool the AI Inbx MCP servers offer, with its arguments and what a client i
 
 [View on docs.aiinbx.com](https://docs.aiinbx.com/mcp/tools)
 
-The workspace [MCP server](README.md), `aiinbx`, offers 31 tools for the daily work, and reaches the other 50 operations of the API through four generic tools. Each is an [API operation](../api/README.md) under another name, taking the same fields and answering with its JSON, trimmed for a model: `html` and `stripped_html` are left out where text says the same, an answer longer than 40,000 characters is cut with a note saying so, an empty success reads `Done.`, a failure is a tool error carrying the status, `code` and `detail`, and [outside content](#labels) comes wrapped in `<external_data>`.
+The workspace [MCP server](README.md), `aiinbx`, offers 32 tools for the daily work, and reaches the other 50 operations of the API through four generic tools. Each is an [API operation](../api/README.md) under another name, taking the same fields and answering with its JSON, trimmed for a model: `html` and `stripped_html` are left out where text says the same, an answer longer than 40,000 characters is cut with a note saying so, an empty success reads `Done.`, a failure is a tool error carrying the status, `code` and `detail`, and [outside content](#labels) comes wrapped in `<external_data>`.
 
 Every tool also takes `workspace_id`. When a sign-in reaches more than one workspace, the assistant finds the ids with `aiinbx_workspaces_list` and names one on every call.
 
-The [inbox server](../guides/agent-inbox.md), `aiinbx-inbox`, offers only the operations an inbox may call, `aiinbx_emails_send`, `aiinbx_emails_list`, `aiinbx_emails_retrieve`, `aiinbx_emails_update`, `aiinbx_emails_send_draft`, `aiinbx_emails_cancel`, `aiinbx_threads_list`, `aiinbx_threads_retrieve`, `aiinbx_threads_reply`, `aiinbx_threads_forward`, `aiinbx_workspaces_list` and `aiinbx_attachments_content`, and none of the four generic tools.
+The [inbox server](../guides/agent-inbox.md), `aiinbx-inbox`, offers only the operations an inbox may call, `aiinbx_emails_send`, `aiinbx_emails_list`, `aiinbx_emails_retrieve`, `aiinbx_emails_update`, `aiinbx_emails_send_draft`, `aiinbx_emails_cancel`, `aiinbx_threads_list`, `aiinbx_threads_retrieve`, `aiinbx_threads_reply`, `aiinbx_threads_forward`, `aiinbx_workspaces_list`, `aiinbx_feedback_send` and `aiinbx_attachments_content`, and none of the four generic tools.
 
 ## Labels
 
@@ -505,6 +505,22 @@ Writes another message into a support case, answered or not, and opens it again.
 | `attachments?` | `object[]` | - | Files attached, such as screenshots or logs, at most 20 and 3 MB decoded in total: `filename`, `content_type` and `content` in base64. |
 
 `POST /support/cases/{case_id}/reply` · [API reference](../api/endpoints/support/reply-to-support-case.md)
+
+## Feedback
+
+### `aiinbx_feedback_send`
+
+Writes Reaches outside
+
+Tells the AI Inbx team what got in your way — a wrong or confusing error, unclear docs, a missing feature, a workaround you needed — once the person you work for has agreed to send it; it is optional, and nobody answers it. For an answer, open a support case (`POST /support/cases`). One report per matter. It takes a key of any scope. A report is kept for 12 months, even when its workspace is deleted before. A workspace can send 20 a day; past them the request fails with 429 `feedback_limit_reached`.
+
+| Prop | Type | Default | Description |
+| - | - | - | - |
+| `type` | `"broken" \| "confusing" \| "missing" \| "other"` | - | What kind of thing it was: `broken` (it fails, or does something other than documented), `confusing` (an error, a name or a docs page that misled), `missing` (something the work needed and there is no way to do), `other` (anything else, praise included). |
+| `impact?` | `"blocked" \| "worked_around" \| "minor"` | - | What it did to your work: `blocked` (the work could not be finished), `worked_around` (it was finished another way), `minor` (it only took longer). |
+| `text` | `string` | - | What you were trying to do, what happened and what you expected, in any language. Name the operation, command or docs page, and of a failed request its `code` and `request_id`. Leave out API keys, personal data and what emails say. |
+
+`POST /feedback` · [API reference](../api/endpoints/feedback/send-feedback.md)
 
 ## Attachments
 

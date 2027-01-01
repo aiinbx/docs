@@ -482,7 +482,7 @@ On the workspace server, the daily work has tools of its own: `aiinbx_emails_sen
 
 Every tool definition a client loads is paid for again on every turn, and some clients cap how many they load. Giving each of the API's operations a tool of its own would cost the assistant context on every message, including the ones that never touch pacing or OAuth apps. The four tools reach the rest for the price of looking it up once, when it is needed.
 
-The inbox server offers only the mail tools an inbox may call, and none of the four.
+The inbox server offers only the tools an inbox may call, and none of the four.
 
 [MCP tools](tools.md) lists every tool and operation with its arguments.
 

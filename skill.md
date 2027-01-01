@@ -32,6 +32,7 @@ This skill points you at the AI Inbx docs, at https://docs.aiinbx.com/. When a t
 - [Going to production](https://docs.aiinbx.com/guides/production.md): Go to production with AI Inbx: reliable, idempotent sends, durable webhook processing, customer boundaries, and monitoring of delivery outcomes.
 - [Plans and billing](https://docs.aiinbx.com/guides/billing.md): What each plan includes, exactly what counts against it, how extra usage and spending caps work, and what the API answers at a limit.
 - [Support](https://docs.aiinbx.com/guides/support.md): Ask AI Inbx support from the console, the API, the CLI or MCP, and read the answer in the same place.
+- [Feedback](https://docs.aiinbx.com/guides/feedback.md): Let your coding agent tell the AI Inbx team what got in its way, over the CLI, MCP or the API.
 
 ### API reference
 
@@ -100,6 +101,10 @@ This skill points you at the AI Inbx docs, at https://docs.aiinbx.com/. When a t
 #### Support
 
 - [Support API](https://docs.aiinbx.com/api/support.md): Use the AI Inbx support API. Browse endpoints, request parameters, response schemas, and code examples for your integration.
+
+#### Feedback
+
+- [Feedback API](https://docs.aiinbx.com/api/feedback.md): Use the AI Inbx feedback API. Browse endpoints, request parameters, response schemas, and code examples for your integration.
 
 #### Sandbox
 

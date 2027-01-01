@@ -17,6 +17,7 @@ This repository is generated from the live docs. Issues are welcome; edits get p
 - [Going to production](guides/production.md)
 - [Plans and billing](guides/billing.md)
 - [Support](guides/support.md)
+- [Feedback](guides/feedback.md)
 - Sending
   - [Sending](guides/sending.md)
   - [Scheduling](guides/scheduling.md)
@@ -206,6 +207,9 @@ This repository is generated from the live docs. Issues are welcome; edits get p
   - [Open a support case](api/endpoints/support/create-support-case.md)
   - [Retrieve a support case](api/endpoints/support/retrieve-support-case.md)
   - [Reply in a support case](api/endpoints/support/reply-to-support-case.md)
+- Feedback
+  - [Feedback API](api/feedback.md)
+  - [Send feedback](api/endpoints/feedback/send-feedback.md)
 - Sandbox
   - [Sandbox API](api/sandbox.md)
   - [Create a sandbox](api/endpoints/sandbox/create-sandbox.md)

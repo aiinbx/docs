@@ -17,6 +17,7 @@ Use AI Inbx to send and receive email, connect mailboxes, and reply in threads. 
 - [Going to production](https://docs.aiinbx.com/guides/production): Go to production with AI Inbx: reliable, idempotent sends, durable webhook processing, customer boundaries, and monitoring of delivery outcomes.
 - [Plans and billing](https://docs.aiinbx.com/guides/billing): What each plan includes, exactly what counts against it, how extra usage and spending caps work, and what the API answers at a limit.
 - [Support](https://docs.aiinbx.com/guides/support): Ask AI Inbx support from the console, the API, the CLI or MCP, and read the answer in the same place.
+- [Feedback](https://docs.aiinbx.com/guides/feedback): Let your coding agent tell the AI Inbx team what got in its way, over the CLI, MCP or the API.
 
 ## API reference
 
@@ -182,6 +183,11 @@ Use AI Inbx to send and receive email, connect mailboxes, and reply in threads. 
 - [Open a support case](https://docs.aiinbx.com/api/endpoints/support/create-support-case)
 - [Retrieve a support case](https://docs.aiinbx.com/api/endpoints/support/retrieve-support-case)
 - [Reply in a support case](https://docs.aiinbx.com/api/endpoints/support/reply-to-support-case)
+
+### Feedback
+
+- [Feedback API](https://docs.aiinbx.com/api/feedback): Use the AI Inbx feedback API. Browse endpoints, request parameters, response schemas, and code examples for your integration.
+- [Send feedback](https://docs.aiinbx.com/api/endpoints/feedback/send-feedback)
 
 ### Sandbox
 

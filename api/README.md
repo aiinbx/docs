@@ -78,6 +78,10 @@ Create scoped credentials and manage their lifecycle.
 
 Open a support case, read the answer, and reply.
 
+**[Feedback](feedback.md)**
+
+Tell us what got in the way of building on AI Inbx.
+
 **[Webhook events](../webhooks/events/README.md)**
 
 Understand event payloads and delivery outcomes.

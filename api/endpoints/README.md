@@ -193,3 +193,9 @@ Ask AI Inbx support for help and read its answers. For people and for the agents
 - [`POST /support/cases`](support/create-support-case.md) — Open a support case.
 - [`GET /support/cases/{case_id}`](support/retrieve-support-case.md) — Retrieve a support case.
 - [`POST /support/cases/{case_id}/reply`](support/reply-to-support-case.md) — Reply in a support case.
+
+## Feedback
+
+Tell the AI Inbx team what got in the way of building on it. Mostly for agents, which find the rough edges first.
+
+- [`POST /feedback`](feedback/send-feedback.md) — Send feedback.

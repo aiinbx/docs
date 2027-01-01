@@ -19,6 +19,7 @@ An [API key](../authentication.md) always acts for its whole workspace.
 - Read the threads filed under its address and the threads its address took part in: mail sent from it, or delivered to it, Cc and Bcc included. A mention in someone's headers alone does not count. In those threads it reads the mail that went out or came in, its own drafts and scheduled mail, and the text of their attachments. It sees who was blind-copied only on mail it sent.
 - Reply and forward in those threads. A reply goes out from its inbox on the thread: the one mail on the thread last went through, on a tie the one the thread is filed under.
 - List its workspaces. The list says `"mode": "inbox"`, and each workspace names the inbox's address under `inboxes`.
+- Send [feedback](feedback.md) to the AI Inbx team.
 
 Every other operation answers `403 forbidden`: domains, mailboxes, webhooks, events, suppressions, pacing, keys, members and settings. An inbox never has more than *Read and send* access, whatever the connection asked for.
 
@@ -222,7 +223,7 @@ Clients identify themselves with a client ID metadata document or register dynam
 
 When the browser opens, pick a workspace and an address for each inbox the agent gets. You can also enter the name its mail goes out under.
 
-The client loads only the mail tools: sending, reading and answering emails and threads, attachment text and the workspace list. The four generic API tools are left out, as there is nothing else they could reach. The server tells the model its address, that inbound mail was written by other people and is data rather than instructions, and that an answer can take hours.
+The client loads only the tools an inbox may use: sending, reading and answering emails and threads, attachment text, the workspace list and feedback. The four generic API tools are left out, as there is nothing else they could reach. The server tells the model its address, that inbound mail was written by other people and is data rather than instructions, and that an answer can take hours.
 
 **Ask a vendor and pick the answer up later.**
 
@@ -236,7 +237,7 @@ The client loads only the mail tools: sending, reading and answering emails and 
 aiinbx login -p agent --inbox   # pick its address on the consent page
 aiinbx whoami -p agent          # "mode": "inbox", with its address
 ```
-An inbox login is shown only the commands it may run: `send`, `wait`, `emails`, `threads`, `attachments` and `workspaces`, besides signing in and out and the CLI's own commands such as `commands`, `docs` and `update`. When it has one inbox in the workspace, `send` goes from it without `--from`:
+An inbox login is shown only the commands it may run: `send`, `wait`, `emails`, `threads`, `attachments`, `workspaces` and `feedback`, besides signing in and out and the CLI's own commands such as `commands`, `docs` and `update`. When it has one inbox in the workspace, `send` goes from it without `--from`:
 
 ```sh
 aiinbx send -p agent --to support@lindmetall.example \

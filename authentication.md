@@ -60,7 +60,7 @@ A key is created with one of three scopes. `full` satisfies every requirement; t
 | - | - | - | - |
 | `full` | `scope` | - | Everything. Required for anything that changes configuration — keys, domains, mailboxes, OAuth apps, webhook endpoints, suppressions, and pacing rules. |
 | `sending?` | `scope` | - | Reads, plus sending: send an email, reply or forward a thread, edit and send drafts, reschedule, and cancel. Cannot change configuration. |
-| `read?` | `scope` | - | Reads only: list and retrieve emails, threads, domains, mailboxes, deliveries, suppressions, and pacing state. |
+| `read?` | `scope` | - | Reads: list and retrieve emails, threads, domains, mailboxes, deliveries, suppressions, and pacing state. Can also send feedback. |
 
 Concretely:
 
@@ -69,6 +69,7 @@ Concretely:
 | List and retrieve emails, threads, attachments                                                            |   ✓    |     ✓     |   ✓    |
 | Read domains, mailboxes, webhook endpoints and deliveries, suppressions, pacing                           |   ✓    |     ✓     |   ✓    |
 | Read [support cases](guides/support.md)                                                                     |   ✓    |     ✓     |   ✓    |
+| Send [feedback](guides/feedback.md)                                                                         |   ✓    |     ✓     |   ✓    |
 | [Send an email](guides/sending.md), [reply on a thread](guides/threads.md#replying)                           |        |     ✓     |   ✓    |
 | [Reschedule](guides/scheduling.md#rescheduling) or [cancel](guides/scheduling.md#canceling) a scheduled email |        |     ✓     |   ✓    |
 | [Edit, send or discard a draft](guides/drafts.md#editing-and-sending-from-code)                             |        |     ✓     |   ✓    |
